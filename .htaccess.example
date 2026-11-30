@@ -1,0 +1,5 @@
+﻿# Deny direct web-server access to application source and secrets.
+# Configure the subdomain document root separately from this app directory.
+<FilesMatch "(^\.|\.(env|json|js|cjs|md|sql|log|zip|bak)$)">
+    Require all denied
+</FilesMatch>

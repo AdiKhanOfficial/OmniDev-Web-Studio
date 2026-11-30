@@ -1,0 +1,39 @@
+{
+  "name": "omnidev-web-studio",
+  "productName": "OmniDev Web Studio",
+  "version": "1.0.0-beta.1",
+  "description": "Self-hosted browser development studio and MCP server by AdiKhanOfficial",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node env-test.cjs && node auth-test.cjs && node smoke-test.cjs && node wizard-test.cjs && node protection-test.cjs && node no-env-test.cjs"
+  },
+  "keywords": [
+    "mcp",
+    "self-hosted",
+    "nodejs",
+    "cpanel",
+    "web-ide",
+    "developer-tools",
+    "pwa"
+  ],
+  "author": {
+    "name": "AdiKhanOfficial",
+    "url": "https://github.com/AdiKhanOfficial"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "codemirror": "^5.65.16",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "sql.js": "^1.16.0",
+    "uuid": "^11.1.0"
+  },
+  "optionalDependencies": {
+    "puppeteer": "^25.18.1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "private": true
+}
