@@ -185,7 +185,7 @@ function initCodeMirror() {
 // 2. Initial Application Data Loading
 // ========================================================
 async function init() {
-  applyTheme(localStorage.getItem('omnidev-theme'));
+  applyTheme();
   initResizers();
 
   const data = await ipcRenderer.invoke('get-app-state');
@@ -322,13 +322,7 @@ function workspaceFetch(route, options = {}) {
   });
 }
 
-function applyTheme(theme) {
-  const selected = theme === 'graphite' ? 'graphite' : 'midnight';
-  document.documentElement.dataset.theme = selected;
-  const button = document.getElementById('btn-theme');
-  button.textContent = selected === 'graphite' ? 'Graphite' : 'Midnight';
-  button.setAttribute('aria-label', `Theme: ${button.textContent}. Switch theme`);
-}
+function applyTheme() { document.documentElement.dataset.theme = 'dark'; try { localStorage.removeItem('omnidev-theme'); } catch (_) {} }
 
 function selectPanel(id) {
   bottomPanel.classList.remove('collapsed');
@@ -1001,11 +995,7 @@ function setupEventListeners() {
       saveCurrentFile();
     }
   });
-  document.getElementById('btn-theme').onclick = () => {
-    const theme = document.documentElement.dataset.theme === 'midnight' ? 'graphite' : 'midnight';
-    applyTheme(theme);
-    localStorage.setItem('omnidev-theme', theme);
-  };
+
 
   // Brand Logo -> Show Welcome Screen / Workspace List
   btnBrandHome.onclick = () => {
@@ -1634,19 +1624,7 @@ document.addEventListener('DOMContentLoaded', init);
 // ========================================================
 // 12. v2 — Skills, Tools Catalog, Audit, Command Palette
 // ========================================================
-const V2_THEMES = ['midnight', 'graphite', 'ocean', 'light'];
-const V2_THEME_LABELS = { midnight: 'Midnight', graphite: 'Graphite', ocean: 'Ocean', light: 'Light' };
-
-function applyThemeV2(theme) {
-  const t = V2_THEMES.includes(theme) ? theme : 'midnight';
-  document.documentElement.dataset.theme = t;
-  const b = document.getElementById('btn-theme');
-  if (b) {
-    b.textContent = V2_THEME_LABELS[t];
-    b.setAttribute('aria-label', `Theme: ${V2_THEME_LABELS[t]}. Switch theme`);
-  }
-  localStorage.setItem('omnidev-theme', t);
-}
+function applyThemeV2() { applyTheme(); }
 
 // ---- Skills & Plugins pane ----
 async function refreshSkillsPane() {
@@ -1861,7 +1839,6 @@ function buildPaletteCommands() {
     { kind: 'Action', label: 'Open plugins folder', ic: '📂', run: () => ipcRenderer.invoke('open-plugins-dir') },
     { kind: 'Action', label: 'Reload all skills', ic: '↺', run: async () => { await ipcRenderer.invoke('reload-plugins'); refreshSkillsPane(); showToast('Skills reloaded.'); } },
     { kind: 'Action', label: 'Open Settings', ic: '⚙', run: () => document.getElementById('btn-hdr-settings')?.click() },
-    { kind: 'Action', label: 'Cycle theme', ic: '🎨', run: () => document.getElementById('btn-theme')?.click() },
     { kind: 'Action', label: 'New workspace', ic: '🗂', run: () => document.getElementById('btn-hdr-new-proj')?.click() }
   ];
   toolsCatalogCache.forEach(t => cmds.push({ kind: 'Tool', label: t.name, ic: '∴', run: () => { activateRailPane('pane-tools'); const s = document.getElementById('tools-search'); if (s) { s.value = t.name; renderToolsList(t.name); } } }));
@@ -1914,14 +1891,27 @@ function openNewSkillModal() {
 }
 
 function setupV2Features() {
-  applyThemeV2(localStorage.getItem('omnidev-theme') || 'midnight');
+  applyThemeV2();
+  const home = document.querySelector('.blank-watermark');
+  const command = document.createElement('button');
+  command.id = 'launch-command';
+  command.innerHTML = 'Search commands <kbd>Ctrl K</kbd>';
+  command.onclick = openPalette;
+  const grid = document.createElement('div');
+  grid.className = 'launch-grid';
+  for (const [id, title, description, path] of [
+    ['activity','Live activity','AI requests and jobs','M2 12h5l3-9 4 18 3-9h5'],
+    ['history','Audit history','Review recent actions','M3 5v5h5 M3 10a9 9 0 1 1 2 8 M12 7v5l4 2'],
+    ['checkpoints','Checkpoints','Manage restore points','M12 2 2 7l10 5 10-5z M2 12l10 5 10-5 M2 17l10 5 10-5']
+  ]) {
+    const button = document.createElement('button');
+    button.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg><strong>${title}</strong><span>${description}</span>`;
+    button.onclick = () => activateRailPane('pane-' + id);
+    grid.append(button);
+  }
+  home.append(command, grid);
 
-  // Theme cycle (replaces the 2-theme toggle)
-  const tbtn = document.getElementById('btn-theme');
-  if (tbtn) tbtn.onclick = () => {
-    const cur = document.documentElement.dataset.theme || 'midnight';
-    applyThemeV2(V2_THEMES[(V2_THEMES.indexOf(cur) + 1) % V2_THEMES.length]);
-  };
+
 
   // Lazy-load pane data when its rail icon is clicked
   document.querySelectorAll('.rail-icon[data-pane]').forEach(btn => {

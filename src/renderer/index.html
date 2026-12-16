@@ -12,7 +12,7 @@
   
   <!-- App Stylesheet -->
   <link rel="stylesheet" href="/static/style.css">
-<style>#btn-win-min,#btn-win-max{display:none!important}</style><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/pwa/icon-180.png"><meta name="theme-color" content="#11111a"><meta name="apple-mobile-web-app-capable" content="yes"><script defer src="/pwa/install.js"></script></head>
+<style>#btn-win-min,#btn-win-max{display:none!important}</style><link rel="apple-touch-icon" href="/pwa/icon-180.png"><meta name="theme-color" content="#1b1b1b"><style>[data-pwa-install]{display:none!important}</style><script>window.addEventListener("beforeinstallprompt",e=>e.preventDefault());</script><script defer src="/pwa/install.js?v=4"></script></head>
 <body>
   <div class="studio-app">
     <!-- Top Professional Header -->
@@ -60,8 +60,7 @@
         </div>
 
         <button class="header-btn mcp-power-button" id="btn-mcp-power" type="button" disabled>Checking MCP…</button>
-          <button class="header-btn" id="btn-theme" title="Switch color theme">Theme</button>
-        <button class="header-btn" id="btn-hdr-connect-guide" title="MCP connection settings" aria-label="MCP connection settings">
+<button class="header-btn" id="btn-hdr-connect-guide" title="MCP connection settings" aria-label="MCP connection settings">
           <svg class="icon-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg>
           <span>MCP Setup</span>
         </button>
